@@ -71,9 +71,9 @@ export function validateLeafShape(shape: unknown): shape is LeafShape {
     shape !== null &&
     (shape as Record<string, unknown>).type === 'LEAF' &&
     Array.isArray((shape as Record<string, unknown>).vertices) &&
-    (shape as Record<string, unknown>).vertices.length === 2 &&
+    ((shape as Record<string, unknown>).vertices as unknown[]).length === 2 &&
     typeof (shape as Record<string, unknown>).radius === 'number' &&
-    (shape as Record<string, unknown>).radius > 0
+    ((shape as Record<string, unknown>).radius as number) > 0
   );
 }
 
@@ -83,9 +83,9 @@ export function validateTriArcShape(shape: unknown): shape is TriArcShape {
     shape !== null &&
     (shape as Record<string, unknown>).type === 'TRI_ARC' &&
     Array.isArray((shape as Record<string, unknown>).vertices) &&
-    (shape as Record<string, unknown>).vertices.length === 3 &&
+    ((shape as Record<string, unknown>).vertices as unknown[]).length === 3 &&
     Array.isArray((shape as Record<string, unknown>).curvatures) &&
-    (shape as Record<string, unknown>).curvatures.length === 3
+    ((shape as Record<string, unknown>).curvatures as unknown[]).length === 3
   );
 }
 
