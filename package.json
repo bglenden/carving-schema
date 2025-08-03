@@ -1,0 +1,37 @@
+{
+  "name": "@carving/schema",
+  "version": "1.0.0",
+  "description": "Shared schema and type definitions for CNC carving design system",
+  "main": "types.js",
+  "types": "types.ts",
+  "files": [
+    "design-schema-v2.json",
+    "types.ts",
+    "types.js",
+    "constants.json",
+    "cross-validation.cjs",
+    "generate-constants.cjs"
+  ],
+  "scripts": {
+    "build": "tsc types.ts",
+    "prepublishOnly": "npm run build",
+    "validate": "node cross-validation.cjs",
+    "generate-constants": "node generate-constants.cjs"
+  },
+  "keywords": [
+    "cnc",
+    "carving",
+    "schema",
+    "chip-carving",
+    "woodworking"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bglenden/carving-schema.git"
+  }
+}
